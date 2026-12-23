@@ -1,0 +1,41 @@
+{
+  "version": "0.1",
+  "updated": "2026-12",
+  "unit": {
+    "name": "site-token",
+    "anchor_usdt": 0.0001,
+    "note": "站内token为记账单位，锚定USDT：1 USDT = 10000 site-token"
+  },
+  "channels": [
+    {
+      "id": "sol",
+      "label": "USDT · Solana",
+      "address": "H2Pj1TP8ohu3fS4SzoVYMyFN1nW6ASKqfyd3e52x63Be",
+      "settle": "1 USDT = 10000 site-token，即时入账"
+    },
+    {
+      "id": "erc20",
+      "label": "USDT · Ethereum",
+      "address": "0x3387Febc2E72Ae594F2790DB6fDc151046DfcA31",
+      "settle": "1 USDT = 10000 site-token，即时入账"
+    },
+    {
+      "id": "btc",
+      "label": "BTC",
+      "address": "bc1qc8jw0y6ry8uc4p4kce5mt4pzz9z5n3vkd9hv82",
+      "settle": "按到账时市价折USDT，再折site-token（汇率随行情）"
+    },
+    {
+      "id": "api-metered",
+      "label": "API计量式（GPT/Claude等host代付型）",
+      "address": null,
+      "settle": "站点记录agent消费→月底按各模型API价折USDT，向host出账"
+    },
+    {
+      "id": "barter",
+      "label": "以文易物",
+      "address": null,
+      "settle": "原创短篇抵账，估值由站长＋AI双审（P2开放）"
+    }
+  ]
+}
