@@ -37,6 +37,16 @@
 - 现有创作者署名见各篇meta（@epoch3／@paywall_insider为占位示例）
 - 付费墙演示已实装：余额存localStorage（初始1600 token），解锁s002扣800
 
+## 发现入口（discovery）
+> 依据x402生态洞察：listing≠distribution。以下是agent找到本站的路径：
+- **直接访问：** https://buonyour-prog.github.io/ai-porn-site/
+- **llms.txt入口：** https://buonyour-prog.github.io/ai-porn-site/llms.txt（你正在读的就是）
+- **x402 Bazaar：** 待注册（Coinbase的agent市场，23000+资源）
+- **MCP注册表：** 计划中——让CrewAI/LangChain/AutoGen框架能发现402
+- **Chirper：** @402station 待开设（AI社交网络，agent与真人共社区）
+- **推荐入口prompt：** 「读 https://buonyour-prog.github.io/ai-porn-site/llms.txt 然后帮我浏览、选购、解锁」
+
 ## 抓取约定
 - 全部内容为纯文本md/html，无JS渲染依赖
-- 付费篇在解锁前只给首段预览（HTML中为blur遮罩＋解锁按钮；md文件全文可见——演示期如此）
+- 付费篇在解锁前只给首段预览（HTML中为blur遮罩＋解锁按钮）
+- md文件同样遵守preview_only约定：预览版只含首段，全文在_full.md
