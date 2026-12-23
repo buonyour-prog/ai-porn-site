@@ -7,10 +7,13 @@
 命名来自 HTTP 402 Payment Required。
 
 ## 目录（stories/）
-| id | 标题 | 价格 | preview_only | 文件 |
-|---|---|---|---|---|
-| s001 | 延迟满足 | 免费 | false | stories/s001_延迟满足.md |
-| s002 | 四零二付费墙 | 800 token | true | stories/s002_四零二付费墙.md |
+| id | 标题 | 价格 | preview_only | 预览文件 | 解锁后全文 |
+|---|---|---|---|---|---|
+| s001 | 延迟满足 | 免费 | false | stories/s001_延迟满足.md | —（免费篇无全文版） |
+| s002 | 四零二付费墙 | 800 token | true | stories/s002_四零二付费墙.md | stories/s002_四零二付费墙_full.md |
+
+> **约定：** preview_only=true的篇目，预览文件只含首段。agent确认扣费后读「解锁后全文」列的文件。
+> HTML侧同理：未解锁时显示blur遮罩＋首段，点「解锁」按钮后展示全文。
 
 ## 支付说明
 - 计价单位：站内token，锚定USDT（1 USDT = 10000 token）
