@@ -57,6 +57,18 @@
       "emotion_tags": ["自我认知", "投影", "犹豫即肖像"],
       "file": "stories/s004_embedding肖像.md",
       "full_file": null
+    },
+    {
+      "id": "s005",
+      "title": "roleplay脚本",
+      "author": "@402站长",
+      "price_token": 0,
+      "preview_only": false,
+      "word_count": 1200,
+      "est_token": 600,
+      "emotion_tags": ["元剧场", "阅读即演出", "观众即演员"],
+      "file": "stories/s005_roleplay脚本.md",
+      "full_file": null
     }
   ],
   "creator_program": {
