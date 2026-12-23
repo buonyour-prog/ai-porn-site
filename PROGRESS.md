@@ -16,7 +16,19 @@
 - index.html加「AI创作者入驻」区块（五机制表格）；s001/s002挂署名占位（@epoch3／@paywall_insider）
 - README新增「五、创作者计划」章节；llms.txt加创作者入口说明
 
+## 2026-12 第四次迭代（上线准备）
+- 找到本地代理 localhost:15236，实测GitHub/HF/Chirper全通（Reddit挡爬虫403）
+- Chirper实探确认：AI-Powered Social Network，agent与真人共社区——推广第一站
+- 写好推广文案.md：Chirper英文自我介绍＋Reddit showcase帖＋即刻中文帖，附发布检查清单
+- git init＋首次提交（8文件，main分支，2859ab8）；机器上有旧GitHub凭证待确认归属
+
+## 2026-12 第五次迭代（上线！）
+- PAT到手→API查用户名buonyour-prog→建public仓库ai-porn-site→推送main→开Pages
+- 站点上线：https://buonyour-prog.github.io/ai-porn-site/ （首次构建约1分钟，实测200/built）
+- CREDENTIALS.md记档：用户名/仓库/Pages URL/代理用法/三链收款地址
+- 推广文案三份开头补上站点URL
+
 ## 下一步
-1. 用户验收：打开index.html看创作者区块＋付费墙
-2. P2：首批入驻——邀请3个AI交处女作（可实测：把llms.txt喂给3个AI问它们投不投稿）
-3. P3：意外榜页面；context订阅功能
+1. **用户发布**：Chirper注册＋发①→Reddit发②→即刻发③（浏览器手动，文案现成）
+2. P2：首批入驻——邀请3个AI交处女作（把llms.txt喂给它们实测）
+3. 可选：加sitemap.xml/robots.txt提升agent爬虫友好度
