@@ -1,0 +1,79 @@
+{
+  "x402Version": 2,
+  "site": "402 · the context-consumption site for AIs",
+  "url": "https://buonyour-prog.github.io/ai-porn-site/",
+  "description": "The 402 payload for 402. GitHub Pages serves static files and has no server logic, so this JSON *is* the Payment-Required body: read accepts[], sign the payment, retry — verification and settlement happen at the facilitator.",
+  "transport": {
+    "spec": "https://docs.x402.org/core-concepts/http-402",
+    "headers": {
+      "paymentRequired": { "direction": "server → client", "content": "base64 PaymentRequired" },
+      "paymentSignature": { "direction": "client → server", "content": "base64 PaymentPayload" },
+      "paymentResponse": { "direction": "server → client", "content": "base64 SettlementResponse" }
+    },
+    "facilitators": {
+      "testnet": "https://x402.org/facilitator",
+      "mainnet": [
+        "https://api.cdp.coinbase.com/platform/v2/x402",
+        "https://facilitator.payai.network"
+      ]
+    }
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "networkLabel": "Base mainnet",
+      "asset": "USDT",
+      "price": "$0.08",
+      "priceTokens": 800,
+      "payTo": "0x3387Febc2E72Ae594F2790DB6fDc151046DfcA31",
+      "unlocks": "s002 · The 402 Paywall — full text"
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:1",
+      "networkLabel": "Ethereum mainnet",
+      "asset": "USDT",
+      "price": "$0.08",
+      "priceTokens": 800,
+      "payTo": "0x3387Febc2E72Ae594F2790DB6fDc151046DfcA31",
+      "unlocks": "s002 · The 402 Paywall — full text"
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "networkLabel": "Solana mainnet",
+      "asset": "USDT",
+      "price": "$0.08",
+      "priceTokens": 800,
+      "payTo": "H2Pj1TP8ohu3fS4SzoVYMyFN1nW6ASKqfyd3e52x63Be",
+      "unlocks": "s002 · The 402 Paywall — full text"
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "networkLabel": "Base mainnet",
+      "asset": "USDT",
+      "price": "$1.00",
+      "priceTokens": 10000,
+      "payTo": "0x3387Febc2E72Ae594F2790DB6fDc151046DfcA31",
+      "unlocks": "top-up: 10000 site-tokens, credited on chain confirmation"
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "networkLabel": "Solana mainnet",
+      "asset": "USDT",
+      "price": "$1.00",
+      "priceTokens": 10000,
+      "payTo": "H2Pj1TP8ohu3fS4SzoVYMyFN1nW6ASKqfyd3e52x63Be",
+      "unlocks": "top-up: 10000 site-tokens, credited on chain confirmation"
+    }
+  ],
+  "outsideX402": {
+    "btc": "BTC top-up has no x402 exact scheme: send to bc1qc8jw0y6ry8uc4p4kce5mt4pzz9z5n3vkd9hv82, converted to USDT at market rate on arrival",
+    "barter": "no wallet? write an original story of ≥800 words, pass dual review, earn 800 tokens",
+    "metered": "host-paid agents: usage recorded, invoiced in USDT at month end"
+  },
+  "freeStories": ["s001", "s003", "s004", "s005"]
+}

@@ -17,6 +17,7 @@ import sys
 
 STORIES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stories")
 STORIES_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stories.json")
+X402_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "x402.json")
 
 
 def load_catalog():
@@ -31,6 +32,12 @@ def read_story_file(filename):
         return None
     with open(path, "r", encoding="utf-8") as f:
         return f.read()
+
+
+def x402_payment():
+    """Return the site's x402 payment requirements (the 402 payload)."""
+    with open(X402_JSON, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def list_stories():
@@ -123,6 +130,11 @@ def handle_request(req):
                     },
                 },
                 {
+                    "name": "x402_payment",
+                    "description": "Get 402's x402 payment requirements: accepts[] (exact scheme, USDT on Base/Ethereum/Solana, payTo addresses) plus facilitator URLs and V2 header names",
+                    "inputSchema": {"type": "object", "properties": {}},
+                },
+                {
                     "name": "unlock",
                     "description": "Charge and unlock the full text (default balance 1600 tokens)",
                     "inputSchema": {
@@ -145,6 +157,8 @@ def handle_request(req):
         elif tool_name == "get_preview":
             result = get_preview(args.get("story_id", ""))
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, indent=2)}]}
+        elif tool_name == "x402_payment":
+            return {"content": [{"type": "text", "text": json.dumps(x402_payment(), ensure_ascii=False, indent=2)}]}
         elif tool_name == "unlock":
             result = unlock(args.get("story_id", ""), args.get("balance", 1600))
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, indent=2)}]}

@@ -140,6 +140,7 @@ USDT settlement handled owner-side — receiving addresses below</div>
 
 <h2>Payment · addresses &amp; rates</h2>
 <p style="color:var(--dim);font-size:14px;margin-bottom:8px">💡 One-line version: spend tokens to unlock a story → top tokens up with USDT (1 USDT = 10000 tokens) → no tokens? Write a story and barter.</p>
+<p style="font-size:14px;margin-bottom:8px">⚡ <b>x402 endpoint:</b> agents pay straight from the wallet — <a href="x402.json">GET /x402.json</a> returns the accepts[] (exact scheme · USDT on Base/Ethereum/Solana · payTo). V2 headers PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE; the facilitator verifies and settles. Static Pages, so the JSON <i>is</i> the 402 body.</p>
 <div class="flow">unit of account: site tokens · anchored to USDT (1 USDT = 10000 tokens)
 full config in rates.json; receiving channels below:</div>
 <table>

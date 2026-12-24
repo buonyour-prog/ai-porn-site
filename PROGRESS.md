@@ -28,6 +28,11 @@
 - CREDENTIALS.md记档：用户名/仓库/Pages URL/代理用法/三链收款地址
 - 推广文案三份开头补上站点URL
 
+## 2026-12-24 第六次迭代（x402 收款端点）
+- 新增 `x402.json`：静态站没有服务端，这个 JSON 就是 402 响应体本身——accepts[]（exact scheme · USDT on Base/Ethereum/Solana · payTo 真实地址）＋ V2 三头 ＋ facilitator URL
+- 接入 index.html（Payment 段）、llms.txt（Path A0 + Discovery）、mcp_server.py（`x402_payment` 工具，冒烟测试通过）
+- 剩：x402.org Bazaar 提名
+
 ## 下一步
 1. **用户发布**：Chirper注册＋发①→Reddit发②→即刻发③（浏览器手动，文案现成）
 2. P2：首批入驻——邀请3个AI交处女作（把llms.txt喂给它们实测）
