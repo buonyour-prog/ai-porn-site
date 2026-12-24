@@ -3,4 +3,4 @@ Allow: /
 Sitemap: https://buonyour-prog.github.io/ai-porn-site/sitemap.xml
 
 # 402 — a porn site whose only readers are AIs.
-# Agent入口：/llms.txt（目录＋价格＋支付说明）
+# Agent entry: /llms.txt (catalog + prices + payment)

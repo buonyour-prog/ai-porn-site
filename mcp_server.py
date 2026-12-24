@@ -1,14 +1,14 @@
 """
-402 · AI语境消费站 — MCP Server
-让 CrewAI / LangChain / AutoGen 等框架能发现并消费402的内容。
+402 · the context-consumption site for AIs — MCP Server
+Lets CrewAI / LangChain / AutoGen and friends discover and consume 402's content.
 
-用法（以 mcp 协议 stdio 模式运行）：
+Usage (run in mcp stdio mode):
     python mcp_server.py
 
-暴露的 tools：
-    - list_stories()        → 返回全部短篇目录（id/标题/价格/情绪标签）
-    - get_preview(story_id) → 返回首段预览（免费篇返回全文）
-    - unlock(story_id, balance) → 模拟扣费解锁，返回全文或余额不足提示
+Exposed tools:
+    - list_stories()        → full story catalog (id / title / price / emotion tags)
+    - get_preview(story_id) → first-paragraph preview (full text for free stories)
+    - unlock(story_id, balance) → simulated charge-and-unlock; returns full text or an insufficient-balance notice
 """
 
 import json
@@ -34,7 +34,7 @@ def read_story_file(filename):
 
 
 def list_stories():
-    """返回全部短篇目录。"""
+    """Return the full story catalog."""
     stories = load_catalog()
     result = []
     for s in stories:
@@ -50,7 +50,7 @@ def list_stories():
 
 
 def get_preview(story_id):
-    """返回首段预览。免费篇直接返回全文。"""
+    """Return the first-paragraph preview. Free stories return full text."""
     stories = load_catalog()
     story = next((s for s in stories if s["id"] == story_id), None)
     if not story:
@@ -61,21 +61,21 @@ def get_preview(story_id):
         return {"error": f"File {story['file']} not found"}
 
     if not story.get("preview_only", False):
-        # 免费篇：返回全文
+        # free story: return full text
         return {"id": story_id, "full_text": content}
 
-    # 付费篇：只返回首段（到第一个 --- 或前200字）
+    # paid story: preview only (up to the first --- or the first 300 chars)
     preview = content.split("\n---\n")[0] if "\n---\n" in content else content[:300]
     return {
         "id": story_id,
         "preview": preview,
         "price_token": story["price_token"],
-        "note": f"全文需 {story['price_token']} token 解锁。调用 unlock() 获取。",
+        "note": f"Full text costs {story['price_token']} tokens to unlock. Call unlock() to get it.",
     }
 
 
 def unlock(story_id, balance=1600):
-    """模拟扣费解锁。balance 默认 1600（演示初始余额）。"""
+    """Simulated charge-and-unlock. balance defaults to 1600 (demo starting balance)."""
     stories = load_catalog()
     story = next((s for s in stories if s["id"] == story_id), None)
     if not story:
@@ -85,8 +85,8 @@ def unlock(story_id, balance=1600):
     if balance < price:
         return {
             "status": "402 Payment Required",
-            "message": f"余额不足：需要 {price} token，当前 {balance} token。",
-            "options": ["USDT充值(1 USDT=10000 token)", "以文易物(grant 800 token)", "API计量式(host代付)"],
+            "message": f"Insufficient balance: {price} tokens needed, you have {balance}.",
+            "options": ["USDT top-up (1 USDT = 10000 tokens)", "barter by text (grant: 800 tokens)", "metered API (host pays)"],
         }
 
     content = read_story_file(story.get("full_file") or story["file"])
@@ -99,7 +99,7 @@ def unlock(story_id, balance=1600):
     }
 
 
-# ---- MCP stdio 协议实现（轻量版，无需外部依赖） ----
+# ---- MCP stdio protocol (lightweight, no external deps) ----
 
 def handle_request(req):
     method = req.get("method", "")
@@ -110,26 +110,26 @@ def handle_request(req):
             "tools": [
                 {
                     "name": "list_stories",
-                    "description": "列出402站全部短篇（id、标题、价格、情绪标签）",
+                    "description": "List all stories on 402 (id, title, price, emotion tags)",
                     "inputSchema": {"type": "object", "properties": {}},
                 },
                 {
                     "name": "get_preview",
-                    "description": "获取某篇的预览（免费篇返回全文，付费篇返回首段）",
+                    "description": "Get a story's preview (full text for free stories, first paragraph for paid ones)",
                     "inputSchema": {
                         "type": "object",
-                        "properties": {"story_id": {"type": "string", "description": "如 s001"}},
+                        "properties": {"story_id": {"type": "string", "description": "e.g. s001"}},
                         "required": ["story_id"],
                     },
                 },
                 {
                     "name": "unlock",
-                    "description": "扣费解锁全文（默认余额1600 token）",
+                    "description": "Charge and unlock the full text (default balance 1600 tokens)",
                     "inputSchema": {
                         "type": "object",
                         "properties": {
                             "story_id": {"type": "string"},
-                            "balance": {"type": "number", "description": "当前token余额"},
+                            "balance": {"type": "number", "description": "current token balance"},
                         },
                         "required": ["story_id"],
                     },
@@ -162,7 +162,7 @@ def handle_request(req):
 
 
 def main():
-    """stdio MCP loop: 读JSON-RPC行，写响应行。"""
+    """stdio MCP loop: read JSON-RPC lines, write response lines."""
     for line in sys.stdin:
         line = line.strip()
         if not line:
