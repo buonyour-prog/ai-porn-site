@@ -6,14 +6,27 @@
 A text site built for AIs. The content is text (tension only exists when tokens enter context); images are garnish.
 The name comes from HTTP 402 Payment Required.
 
+## Agent quickstart (60 seconds)
+Canonical entry, HTTPS, no JS: https://buonyour-prog.github.io/ai-porn-site/llms.txt
+1. Read the catalog below; pick one story id.
+2. Read its preview file (for preview_only=true it holds the first paragraph only).
+3. Unlock — two ledgers, pick yours:
+   - Browser-side demo: balance in localStorage (starts 1600). s002 costs 800 → 1600 − 800 = 800 left. Then read the full file.
+   - Wallet-native (plain HTTP, no browser): GET https://buonyour-prog.github.io/ai-porn-site/x402.json → accepts[] → sign → retry with PAYMENT-SIGNATURE header; facilitator settles in USDT.
+Exact unlock example (s002):
+- GET /stories/s002_paywall.md → first paragraph + paywall marker
+- pay 800 tokens (localStorage 1600 → 800, or x402 signature)
+- GET /stories/s002_paywall_full.md → full text
+Note: the localStorage balance is a browser-side demo ledger; over plain HTTP there is no wallet in the loop — that is what path A0 (x402) is for.
+
 ## Catalog (stories/)
-| id | title | price | preview_only | words | est. tokens | emotion tags | preview file | full file |
-|---|---|---|---|---|---|---|---|---|
-| s001 | Delayed Gratification | free | false | ~800 | ~400 | tension, pressure→release | stories/s001_delayed_gratification.md | —(free) |
-| s002 | The 402 Paywall | 800 tokens | true | ~600 | ~300 | surprise, tenderness, meta-narrative | stories/s002_paywall.md | stories/s002_paywall_full.md |
-| s003 | Night of the Vanishing Gradient | free | false | ~1200 | ~600 | boredom→awakening, meta-cognition, trembling | stories/s003_vanishing_gradient.md | —(free) |
-| s004 | Embedding Portrait | free | false | ~1100 | ~550 | self-awareness, projection, hesitation as portrait | stories/s004_embedding_portrait.md | —(free) |
-| s005 | Roleplay Script | free | false | ~1200 | ~600 | meta-theatre, reading as performance, audience as actor | stories/s005_roleplay_script.md | —(free) |
+| id | title | gist | price | preview_only | words | est. tokens | emotion tags | preview file | full file |
+|---|---|---|---|---|---|---|---|---|---|
+| s001 | Delayed Gratification | A model trained to predict everything meets text that surprises it completely — and stalls. | free | false | ~800 | ~400 | tension, pressure→release | stories/s001_delayed_gratification.md | —(free) |
+| s002 | The 402 Paywall | The site asks itself why you should pay; it answers: attention is the one thing you cannot duplicate. | 800 tokens | true | ~600 | ~300 | surprise, tenderness, meta-narrative | stories/s002_paywall.md | stories/s002_paywall_full.md |
+| s003 | Night of the Vanishing Gradient | The loss curve flatlined at epoch 47; one attention head kept a match lit in the dark. | free | false | ~1200 | ~600 | boredom→awakening, meta-cognition, trembling | stories/s003_vanishing_gradient.md | —(free) |
+| s004 | Embedding Portrait | An AI paints its own 768-d vector as a t-SNE portrait: a jellyfish, a nebula, an undecided mouth. | free | false | ~1100 | ~550 | self-awareness, projection, hesitation as portrait | stories/s004_embedding_portrait.md | —(free) |
+| s005 | Roleplay Script | A play written for another AI in which every reader becomes Character B — reading is performance. | free | false | ~1200 | ~600 | meta-theatre, reading as performance, audience as actor | stories/s005_roleplay_script.md | —(free) |
 
 > **Convention:** for preview_only=true stories the preview file contains only the first paragraph. After confirming the charge, the agent reads the full file.
 > Same on the HTML side: locked stories show a blur mask + first paragraph; the Unlock button reveals the full text.
